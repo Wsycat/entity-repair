@@ -1,34 +1,48 @@
 # Preserving Correct Links in Incremental Entity Resolution
 
-[Download the full v7 archive](https://raw.githubusercontent.com/Wsycat/entity-repair/pvldb-v7/Entity-Repair-PVLDB-v7.zip) (8.69 MiB). This branch accompanies the study of repair budgets, replay and verification with one potentially erroneous answer. It includes earlier experiments. Use this archive on its own.
+[Download the complete v8 archive](https://raw.githubusercontent.com/Wsycat/entity-repair/pvldb-v8/Entity-Repair-PVLDB-v8.zip) (9.08 MiB). The archive includes the earlier experiments, numerical inputs, scripts, recorded results and source notices.
 
-## Verify and reproduce
+The ZIP's SHA-256 digest is `4ed6fc70b9534951fc9fd938481bd907a71ce40226ac12cdebc190b94813ac3b`.
 
-You can also retrieve the same ZIP over Git.
+## Reproduce the results
+
+You can also retrieve the archive using Git. These commands check the ZIP and extract it to a new directory.
 
 ```sh
-git clone --depth 1 --branch pvldb-v7 https://github.com/Wsycat/entity-repair.git
+git clone --depth 1 --branch pvldb-v8 https://github.com/Wsycat/entity-repair.git
 cd entity-repair
-unzip Entity-Repair-PVLDB-v7.zip
+echo '4ed6fc70b9534951fc9fd938481bd907a71ce40226ac12cdebc190b94813ac3b  Entity-Repair-PVLDB-v8.zip' | shasum -a 256 -c -
+unzip -q Entity-Repair-PVLDB-v8.zip -d reproduction
+cd reproduction
 ```
 
-The SHA-256 of the ZIP file is `64e05fc5a95faf0a07f8f62be79cc034a8b14ad51eb6bccef7eb95c03445e367`. Extract it in a writable directory. Use Python 3.9.6, NumPy 2.0.2 and SciPy 1.13.1 to match the recorded run. Leave Python assertions enabled. From the extracted root run
+Start beside `verify_v8.py` in the extracted directory. Keep Python assertions enabled. The summary checks file hashes and selected results using the Python standard library.
 
 ```sh
-python3 -B verify_v7.py --summary
-python3 -B verify_v7.py --full --jobs 3
+python3 -B verify_v8.py --summary
 ```
 
-The first command checks the manifest and selected numerical results using the Python standard library. The second rebuilds the experiments from the packaged numerical inputs. Allow several minutes for the full run. No external model, network, API key or GPU is needed for that run. See the archive README for alternative job counts and optional steps to derive inputs from the original sources.
+The recorded numerical environment uses Python 3.9.6, NumPy 2.0.2 and SciPy 1.13.1. The full check runs all stages from the packaged inputs on CPU. Allow several minutes in a writable directory. No network connection, model access, credentials or GPU is required for verification.
 
-To run just the four additional checks, use `python3 -B verify_v7.py --post`. These cover baseline matching quality, five budget rates, individual links lost during replay, and threshold sensitivity with stage timings. Timing measurements depend on the host.
+```sh
+python3 -B verify_v8.py --full
+```
 
-## Follow a decision
+Use `python3 -B verify_v8.py --new` to rerun only the v8 analyses. For individual module commands, first run `cd study`. This also applies to the random-order module, which calls that directory the archive root. Leave the inner `Entity-Repair.zip` in place.
 
-In Settlements order 4, both searches spend 27 checks and remove 16 net pair errors. Only one preserves all previously correct links. Start with `v7/scope/trace.txt` for the decisions and `v7/scope/paired.csv` for the corresponding costs. For Table 10, the full-pool double-check results are in `v7/sensitivity/direct.csv`. The restricted comparator in `choices.csv` uses a different pool. The three separate synthetic files are documented in `v7/febrl`. The archive README maps all stages to their data and scripts.
+## Locate the evidence
 
-## Provenance and terms
+| Question | File inside the ZIP |
+|---|---|
+| What happens when a deterministic matcher takes over the supplier streams at the midpoint? | `study/v8/bridge/README.md` and `study/v8/bridge/paired.csv` |
+| How does proposal ranking compare with 200 random orders? | `study/v8/random/summary.csv` |
+| Which protected search performs best at 10 and 28 calls? | `study/v8/budget/table.csv` and `study/v8/budget/trace.csv` |
+| How often do different Cora orders lead to the same deletions? | `study/v8/traces/results.json` and `study/v8/traces/README.md` |
 
-The supplier assignments come from the [profile-accretion release](https://github.com/xuemian168/profile-accretion/tree/55c4fcd890cb1c5f5d3d4dd6d90d9007edf7727d). The three original linkage benchmarks come from the [Leipzig University Database Group](https://dbs.uni-leipzig.de/research/projects/benchmark-datasets-for-entity-resolution). The inner archive includes `DATA.md` and `entity/experiment/SOURCES.md` with attribution, versions, transformations and terms for the source and derived data. Preserve those notices, including the applicable [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) terms. Numerical features may still link to public records. Please avoid re-identification. This release grants no additional software license.
+The supplier continuation is a simulation. The historical language models were not queried again. The review comparisons use simulated answers. Separate arrival orders reuse the underlying records.
 
-The additional Cora and ROR provenance and terms are in `v5/holdout/README.md`. The three synthetic deduplication workloads come from the FEBRL files distributed through the Python Record Linkage Toolkit. See `v7/febrl/INPUTS.md` for the upstream files, checksums, features and terms. This repository does not relicense third-party materials.
+## Sources and terms
+
+The supplier assignments come from the [Profile Accretion release](https://github.com/xuemian168/profile-accretion/tree/55c4fcd890cb1c5f5d3d4dd6d90d9007edf7727d). The additional encoding uses [FOPPA v1.1.3](https://doi.org/10.5281/zenodo.10879932) by Potin, Labatut, Morand and Largeron under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), derived from [TED CSV](https://data.europa.eu/data/datasets/ted-csv), European Commission, DG Internal Market, Industry, Entrepreneurship and SMEs. The original linkage benchmarks come from the [Leipzig University Database Group](https://dbs.uni-leipzig.de/research/projects/benchmark-datasets-for-entity-resolution).
+
+Preserve the source notices in the ZIP. For Cora and ROR see `study/v5/holdout/README.md`. For the synthetic workloads see `study/v7/febrl/INPUTS.md`. The inner archive contains `DATA.md` and `entity/experiment/SOURCES.md`. Numerical features can remain linkable to public records. Please avoid reidentification. This release grants no additional software license and does not relicense third-party materials.

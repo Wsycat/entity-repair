@@ -4,6 +4,12 @@
 
 [Download Entity-Repair-PVLDB-v10.zip](./Entity-Repair-PVLDB-v10.zip?raw=true) · 19,866,954 bytes
 
+If the direct download is unavailable, [download the repository snapshot containing v10](https://github.com/Wsycat/entity-repair/archive/70097960d68fc2487e6604df99a8d35da3cfd2b2.zip). Extract the outer archive first, then use `Entity-Repair-PVLDB-v10.zip` inside it. The unversioned ZIP is for earlier results.
+
+You can also retrieve the v10 package through the public GitHub API, without signing in.
+
+    curl -fL -H "Accept: application/vnd.github.raw+json" "https://api.github.com/repos/Wsycat/entity-repair/contents/Entity-Repair-PVLDB-v10.zip?ref=70097960d68fc2487e6604df99a8d35da3cfd2b2" -o Entity-Repair-PVLDB-v10.zip
+
 The archive contains the numerical inputs, replay software, verification scripts, provenance notices and expected outputs. It covers the supplier frontier, fixed-edit proof costs, searches under budget, both counting units and the additional order checks. Its SHA-256 digest is
 
     6ecd8cbc5bb710a21fcaf370a810f0032989156b10acf8f3f015a935bfd9ce2c

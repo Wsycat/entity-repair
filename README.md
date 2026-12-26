@@ -1,35 +1,24 @@
 # Preserving Correct Links in Incremental Entity Resolution
 
-This repository contains the reproducibility package for the experiments on incremental entity resolution. The experiments ask how many false links can be removed while keeping previously correct links, and how limited review time changes the repair a team can verify.
+[Download the full v7 archive](https://raw.githubusercontent.com/Wsycat/entity-repair/pvldb-v7/Entity-Repair-PVLDB-v7.zip) (8.65 MiB). This branch accompanies the study of repair budgets, replay and verification with one potentially erroneous answer. It includes earlier experiments. Use this archive on its own.
 
-[Download the complete package](./Entity-Repair-PVLDB.zip) (6.6 MiB). On GitHub, select **Download raw file**. The full archive contains the numerical inputs, source code, results and instructions for the three stages below.
+## Verify and reproduce
 
-| Stage | Start here after extracting the archive |
-| --- | --- |
-| Recompute the supplier and linkage experiments | Extract the inner archive and follow `Entity-Repair/README.md`. |
-| Compare same-size repair alternatives | Keep the inner archive intact. Run `endpoints.py` as described in the outer README. |
-| Test which proposed edits to verify, when to stop and how missed matches affect the decision | Follow the Section 7 instructions in the outer README. See `audit/retries.csv` for the budget comparisons. |
-
-## Check the download
-
-The SHA-256 digest of `Entity-Repair-PVLDB.zip` is
-
-```text
-7f4666878b65856033e0da581e504580be18a1c38c609c598c6ad381b9c46cc5
-```
-
-From the directory containing the downloaded file, run the following commands on macOS or Linux. On Linux, `sha256sum` can replace `shasum -a 256`.
+The SHA-256 of the ZIP file is `82b04a4201ac85b2401d64661f83ac41982607917e235831a7131ac426dc28ef`. Extract it in a writable directory. Use Python 3.9.6, NumPy 2.0.2 and SciPy 1.13.1 to match the recorded run. Leave Python assertions enabled. From the extracted root run
 
 ```sh
-shasum -a 256 Entity-Repair-PVLDB.zip
-python3 -m zipfile -e Entity-Repair-PVLDB.zip reproduction
-cd reproduction
-python3 -B endpoints.py Entity-Repair.zip > calculated.json
-diff -u endpoints.json calculated.json
+python3 -B verify_v7.py --summary
+python3 -B verify_v7.py --full --jobs 3
 ```
 
-The last command prints no differences on a matching run. This checks the matched-size comparison. For the full reconstruction, follow the environment and execution instructions in the extracted README files.
+The first command checks the manifest and selected numerical results using the Python standard library. The second rebuilds the experiments from the packaged numerical inputs. On the reference machine this took about six minutes. No external model, network, API key or GPU is needed for that run. See the archive README for alternative job counts and optional steps to derive inputs from the original sources.
+
+## Follow a decision
+
+In Settlements order 4, both searches spend 27 checks and remove 16 net pair errors. Only one preserves all previously correct links. Start with `v7/scope/trace.txt` for the decisions and `v7/scope/paired.csv` for the corresponding costs. For Table 10, the full-pool double-check results are in `v7/sensitivity/direct.csv`. The restricted comparator in `choices.csv` uses a different pool. The three separate synthetic files are documented in `v7/febrl`. The archive README maps all stages to their data and scripts.
 
 ## Provenance and terms
 
-The supplier assignments come from the [profile-accretion release](https://github.com/xuemian168/profile-accretion/tree/55c4fcd890cb1c5f5d3d4dd6d90d9007edf7727d). The other benchmarks come from the [Leipzig University Database Group](https://dbs.uni-leipzig.de/research/projects/benchmark-datasets-for-entity-resolution). The inner archive includes `DATA.md` and `entity/experiment/SOURCES.md` with attribution, versions, transformations and terms for the source and derived data. Preserve those notices, including the applicable [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) terms. Numerical features may still link to public records. Please avoid re-identification. This release grants no additional software license.
+The supplier assignments come from the [profile-accretion release](https://github.com/xuemian168/profile-accretion/tree/55c4fcd890cb1c5f5d3d4dd6d90d9007edf7727d). The three original linkage benchmarks come from the [Leipzig University Database Group](https://dbs.uni-leipzig.de/research/projects/benchmark-datasets-for-entity-resolution). The inner archive includes `DATA.md` and `entity/experiment/SOURCES.md` with attribution, versions, transformations and terms for the source and derived data. Preserve those notices, including the applicable [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) terms. Numerical features may still link to public records. Please avoid re-identification. This release grants no additional software license.
+
+The additional Cora and ROR provenance and terms are in `v5/holdout/README.md`. The three synthetic deduplication workloads come from the FEBRL files distributed through the Python Record Linkage Toolkit. See `v7/febrl/INPUTS.md` for the upstream files, checksums, features and terms. This repository does not relicense third-party materials.

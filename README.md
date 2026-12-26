@@ -1,17 +1,27 @@
 # Preserving Correct Links in Incremental Entity Resolution
 
-[Download the full v7 archive](https://raw.githubusercontent.com/Wsycat/entity-repair/pvldb-v7/Entity-Repair-PVLDB-v7.zip) (8.65 MiB). This branch accompanies the study of repair budgets, replay and verification with one potentially erroneous answer. It includes earlier experiments. Use this archive on its own.
+[Download the full v7 archive](https://raw.githubusercontent.com/Wsycat/entity-repair/pvldb-v7/Entity-Repair-PVLDB-v7.zip) (8.69 MiB). This branch accompanies the study of repair budgets, replay and verification with one potentially erroneous answer. It includes earlier experiments. Use this archive on its own.
 
 ## Verify and reproduce
 
-The SHA-256 of the ZIP file is `82b04a4201ac85b2401d64661f83ac41982607917e235831a7131ac426dc28ef`. Extract it in a writable directory. Use Python 3.9.6, NumPy 2.0.2 and SciPy 1.13.1 to match the recorded run. Leave Python assertions enabled. From the extracted root run
+You can also retrieve the same ZIP over Git.
+
+```sh
+git clone --depth 1 --branch pvldb-v7 https://github.com/Wsycat/entity-repair.git
+cd entity-repair
+unzip Entity-Repair-PVLDB-v7.zip
+```
+
+The SHA-256 of the ZIP file is `64e05fc5a95faf0a07f8f62be79cc034a8b14ad51eb6bccef7eb95c03445e367`. Extract it in a writable directory. Use Python 3.9.6, NumPy 2.0.2 and SciPy 1.13.1 to match the recorded run. Leave Python assertions enabled. From the extracted root run
 
 ```sh
 python3 -B verify_v7.py --summary
 python3 -B verify_v7.py --full --jobs 3
 ```
 
-The first command checks the manifest and selected numerical results using the Python standard library. The second rebuilds the experiments from the packaged numerical inputs. On the reference machine this took about six minutes. No external model, network, API key or GPU is needed for that run. See the archive README for alternative job counts and optional steps to derive inputs from the original sources.
+The first command checks the manifest and selected numerical results using the Python standard library. The second rebuilds the experiments from the packaged numerical inputs. Allow several minutes for the full run. No external model, network, API key or GPU is needed for that run. See the archive README for alternative job counts and optional steps to derive inputs from the original sources.
+
+To run just the four additional checks, use `python3 -B verify_v7.py --post`. These cover baseline matching quality, five budget rates, individual links lost during replay, and threshold sensitivity with stage timings. Timing measurements depend on the host.
 
 ## Follow a decision
 
